@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Kalkulator Pengulangan</title>
+
+      <style>
+         .back-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #0984e3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+         }
+
+         .back-button:hover {
+            background-color: #74b9ff;
+            transform: scale(1.05);
+         }
+      </style>
+   </head>
+
+   <body>
+      <h1>Kalkulator Pengulangan - P4_006</h1>
+
+      <!-- Tombol untuk kembali ke halaman utama -->
+      <button
+         class="back-button"
+         onclick="window.location.href='../index.html'"
+      >
+         kembali Ke Halaman Utama
+      </button>
+
+      <!-- Form untuk memasukkan array angka -->
+      <label for="inputArray">Masukkan angka (pisahkan dengan koma):</label>
+      <input
+         type="text"
+         id="inputArray"
+         placeholder="Contoh: 10, 20, 30, 40, 50"
+      />
+      <button onclick="hitunganDanTampilankan()">Hitung</button>
+
+      <!-- Area untuk menampilkan hasil -->
+      <div id="result"></div>
+
+      <script>
+         // Fungsi untuk menghitung dan menampilkan hasil
+         const hitungRataRata = (arr) => {
+            const total = arr.reduce((acc, val) => acc + val, 0);
+            return total / arr.length;
+         };
+
+         //  Fungsi untuk menghitung rata-rata array menggunakan fugnsi panah
+         const hitungLebihBesarDariRataRata = (arr) => {
+            const rataRata = hitungRataRata(arr); // Memanggil lebih besar dari rata-rata
+            // Menggunakan metode filter untuk menemukan angka di atas rata-rata
+            const angkaDiAtasRataRata = arr.filter((val) => val > rataRata);
+            return angkaDiAtasRataRata.length; // Mengembalikan jumlah elemen diatas rata-rata
+         };
+
+         // Fungsi untuk menghitung dan menampilkan hasil
+         function hitunganDanTampilankan() {
+            const input = document.getElementById("inputArray").value;
+            // Memisahkan input menjadi array angka
+            const array = input.split(",").map((num) => parseFloat(num.trim()));
+
+            // Menghitung hasil menggunakan fungsi yang sudah dibuat
+            const rataRata = hitungRataRata(array);
+            const jumlahLebihBesar = hitungLebihBesarDariRataRata(array);
+
+            // Menampilkan hasil perhitungan
+            document.getElementById("result").innerHTML = `
+                <p>Array Angka: [${array.join(", ")}]</p>
+                <p>Rata-Rata: ${rataRata.toFixed(2)}</p>
+                <p>Jumlah Angka di Atas Rata-Rata: ${jumlahLebihBesar}</p>
+            `;
+
+            // Validasi input
+            if (array.some(isNaN)) {
+               alert("Masukkan array yang valid dengan angka yang benar.");
+               return;
+            }
+         }
+      </script>
+   </body>
+</html>
